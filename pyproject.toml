@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bd_materials"
-version = "0.2.5"
+version = "0.2.6"
 description = "Typical-values engineering materials for build123d -- with finishes and three.js PBR looks"
 readme = "README.md"
 license = "Apache-2.0"
