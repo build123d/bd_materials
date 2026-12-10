@@ -1,3 +1,5 @@
+_=== NOTE: This repo has been transferred to https://github.com/build123d/bd_materials on Dec 10th, 2026 ===_
+
 # bd_materials
 
 Typical-value engineering materials — give a part a named material, get its **mass and mechanical/thermal properties**, and resolve how it **looks** (finish + color → three.js PBR).
@@ -33,15 +35,15 @@ The taxonomy follows how parts are actually **made** and **finished**, not an ab
 
 ### Materials — 7 categories, grouped into families (grade enums)
 
-| Category   | Families (grade enums)                                                                                                                   | Grades |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| Category   | Families (grade enums)                                                                                                                            | Grades |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
 | `metals`   | `Alu`, `Stainless`, `MildSteel`, `AlloySteel`, `ToolSteel`, `SpringSteel`, `Titanium`, `Brass`, `Copper`, `Magnesium`, `Bronze`, `Gold`, `Silver` | 40     |
-| `plastics` | `PLA`, `ABS`, `Nylon`, `Peek`, `TPU`, `PC`, `PP`, `POM`, `PTFE`, `PMMA`, `PE`, `Phenolic`, `Rubber`, `PETG`, `PPS`, `FR4`, `CFRP`, `Asa` | 26     |
-| `resins`   | `Standard`, `Tough`, `HighTemp`, `Ceramic`, `Castable`, `Esd`, `Transparent`, `Flexible`                                                 | 8      |
-| `glass`    | `SodaLime`, `Borosilicate`                                                                                                               | 2      |
-| `wood`     | `Hardwood`, `Softwood`, `EngineeredWood`                                                                                                 | 13     |
-| `paper`    | `Paper`, `Cardboard`, `Foamboard`                                                                                                        | 3      |
-| `textile`  | `Woven`, `Felt`, `Leather`                                                                                                               | 3      |
+| `plastics` | `PLA`, `ABS`, `Nylon`, `Peek`, `TPU`, `PC`, `PP`, `POM`, `PTFE`, `PMMA`, `PE`, `Phenolic`, `Rubber`, `PETG`, `PPS`, `FR4`, `CFRP`, `Asa`          | 26     |
+| `resins`   | `Standard`, `Tough`, `HighTemp`, `Ceramic`, `Castable`, `Esd`, `Transparent`, `Flexible`                                                          | 8      |
+| `glass`    | `SodaLime`, `Borosilicate`                                                                                                                        | 2      |
+| `wood`     | `Hardwood`, `Softwood`, `EngineeredWood`                                                                                                          | 13     |
+| `paper`    | `Paper`, `Cardboard`, `Foamboard`                                                                                                                 | 3      |
+| `textile`  | `Woven`, `Felt`, `Leather`                                                                                                                        | 3      |
 
 Grades encode the **condition** that governs properties — e.g. `Alu.G7075_T6` (temper), `Stainless.G316L_AS_BUILT` (SLM as-built) vs `G316L_ANNEALED` (wrought), `Nylon.PA12_SINTERED` (SLS/MJF powder). Same alloy, different process → different grade.
 
@@ -64,12 +66,12 @@ The `applicability` module answers "which finish typically suits which material"
 geometry to a production route and returns an `AppliedProcess`. Which geometry each one
 exposes follows what its surface looks like — the same rule the finishes use.
 
-| Process (`processes.…`)          | Takes                          | Surface                          |
-| -------------------------------- | ------------------------------ | -------------------------------- |
-| `fdm`                            | `layer_height_mm`, `rotation`, `mm_per_uv` | wall: stacked layer lines |
-| `fdm_skin`                       | `line_width_mm`, `rotation`    | top/bottom: solid infill at 45°  |
-| `sls`, `mjf`, `slm`              | `scale`                        | sintered powder (isotropic)      |
-| `vat`, `molded`, `machined`, `cast`, `wrought` | —                | smooth, no as-made relief        |
+| Process (`processes.…`)                        | Takes                                      | Surface                         |
+| ---------------------------------------------- | ------------------------------------------ | ------------------------------- |
+| `fdm`                                          | `layer_height_mm`, `rotation`, `mm_per_uv` | wall: stacked layer lines       |
+| `fdm_skin`                                     | `line_width_mm`, `rotation`                | top/bottom: solid infill at 45° |
+| `sls`, `mjf`, `slm`                            | `scale`                                    | sintered powder (isotropic)     |
+| `vat`, `molded`, `machined`, `cast`, `wrought` | —                                          | smooth, no as-made relief       |
 
 Both FDM maps are authored over a millimetre-true tile, so the printed spacing stays
 accurate on a part of any size, and their pitch argument scales the tile by the same
@@ -342,18 +344,18 @@ woven | felt | leather
 
 ### Parameter glossary
 
-| Parameter      | Type                        | Categories                                                     | Meaning                                                                                                       |
-| -------------- | --------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `grade`        | grade enum                  | all                                                            | Which grade to build; **first-positional**. Single-grade families default it.                                |
-| `color`        | color-like (see below)      | plastics, resins, glass, textile, paper (not cardboard)        | Selectable base color. Absent where the color is fixed intrinsic. Also on the finish verbs (`anodize(color)` …). |
-| `thickness_mm` | `float`                     | transparent (pc, pmma, resin `transparent`, glass)             | Pane thickness (mm) driving the transmissive refraction/tint look.                                           |
-| `opacity`      | `float` `0.0–1.0`           | transparent (as above)                                         | `0.0` fully clear … `1.0` opaque; `None` keeps the clear look. A milky PC V-wheel ≈ `0.65`.                   |
-| `roughness`    | `float` `0.0–1.0`           | transparent (as above)                                         | `0.0` glossy … `1.0` matte/frosted; `None` keeps the factory value. **Independent of `opacity`.**            |
-| `scale`        | `(u, v)`                    | wood, paper, textile                                           | Substrate-texture UV scale; `(2, 2)` tiles it twice as fine. Default `(1, 1)`.                                |
-| `rotation`     | `float` (degrees, CCW)      | wood, paper, textile                                           | Substrate-texture rotation. Default `0`.                                                                      |
-| `finish`       | `AppliedFinish` / `list`    | all                                                            | Surface finish(es), e.g. `anodize("blue")`. **Mutually exclusive with `process`.**                           |
-| `process`      | `AppliedProcess`            | all                                                            | How the part was made, from a process function — `fdm()` → layer lines; `sls()`/`mjf()`/`slm()` → matte. **Mutually exclusive with `finish`.** |
-| `density`      | `float`                     | all                                                            | Per-part override of the representative density (kg/m³) — cast-free copy of the material.                     |
+| Parameter      | Type                     | Categories                                              | Meaning                                                                                                                                        |
+| -------------- | ------------------------ | ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `grade`        | grade enum               | all                                                     | Which grade to build; **first-positional**. Single-grade families default it.                                                                  |
+| `color`        | color-like (see below)   | plastics, resins, glass, textile, paper (not cardboard) | Selectable base color. Absent where the color is fixed intrinsic. Also on the finish verbs (`anodize(color)` …).                               |
+| `thickness_mm` | `float`                  | transparent (pc, pmma, resin `transparent`, glass)      | Pane thickness (mm) driving the transmissive refraction/tint look.                                                                             |
+| `opacity`      | `float` `0.0–1.0`        | transparent (as above)                                  | `0.0` fully clear … `1.0` opaque; `None` keeps the clear look. A milky PC V-wheel ≈ `0.65`.                                                    |
+| `roughness`    | `float` `0.0–1.0`        | transparent (as above)                                  | `0.0` glossy … `1.0` matte/frosted; `None` keeps the factory value. **Independent of `opacity`.**                                              |
+| `scale`        | `(u, v)`                 | wood, paper, textile                                    | Substrate-texture UV scale; `(2, 2)` tiles it twice as fine. Default `(1, 1)`.                                                                 |
+| `rotation`     | `float` (degrees, CCW)   | wood, paper, textile                                    | Substrate-texture rotation. Default `0`.                                                                                                       |
+| `finish`       | `AppliedFinish` / `list` | all                                                     | Surface finish(es), e.g. `anodize("blue")`. **Mutually exclusive with `process`.**                                                             |
+| `process`      | `AppliedProcess`         | all                                                     | How the part was made, from a process function — `fdm()` → layer lines; `sls()`/`mjf()`/`slm()` → matte. **Mutually exclusive with `finish`.** |
+| `density`      | `float`                  | all                                                     | Per-part override of the representative density (kg/m³) — cast-free copy of the material.                                                      |
 
 ### Color inputs
 
@@ -403,16 +405,16 @@ canonical_name(resolve("aluminum"))   # -> "Alu_G6061_T6"
 
 Two key sets, both **derived** from the catalog, so a new family or grade is addressable the day it lands:
 
-| Key set          | Count | Example                            | Resolves to           |
-| ---------------- | ----- | ---------------------------------- | --------------------- |
+| Key set          | Count | Example                                        | Resolves to                 |
+| ---------------- | ----- | ---------------------------------------------- | --------------------------- |
 | **family names** | 61    | `aluminum`, `mild_steel`, `oak`, `felt`, `pla` | that family's default grade |
-| **grade names**  | 94    | `Alu_G7075_T6`, `Hardwood_OAK`, `PETG_CF`      | that exact grade      |
+| **grade names**  | 94    | `Alu_G7075_T6`, `Hardwood_OAK`, `PETG_CF`      | that exact grade            |
 
 The family names are the family/species function names (`abs_` is keyed `abs`); the grade names are the materials' own `name`s. Matching folds case, and reads spaces and hyphens as underscores (`"Mild Steel"` == `"mild_steel"`). An unknown name raises `ValueError` naming the closest matches.
 
 - **`resolve(name)`** returns a **fresh** `FinishedMaterial` per call — it is mutable, so a shared instance would let one part's `color`/`pbr` change leak into another. It also passes a `FinishedMaterial` through unchanged and wraps a bare `Material`, so a caller accepting a material in any of the three forms normalizes it with one call.
 - **`factory(name)`** returns the family function **un-called**, so the per-part arguments still apply: `factory("Alu_G7075_T6")(density=2790)`. A grade name binds only the grade, so both key sets take the same arguments.
-- **`canonical_name(material)`** is the reverse: the material's catalog name, always the *grade* name so it stays exact if a family's default grade ever changes. It names the material only — a `FinishedMaterial`'s color/finish/process are not encoded. A `custom_*` material has no registry entry and raises.
+- **`canonical_name(material)`** is the reverse: the material's catalog name, always the _grade_ name so it stays exact if a family's default grade ever changes. It names the material only — a `FinishedMaterial`'s color/finish/process are not encoded. A `custom_*` material has no registry entry and raises.
 
 ---
 
