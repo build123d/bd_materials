@@ -23,9 +23,9 @@ dependencies = ["threejs-materials>=1.2.3,<1.3.0", "webcolors~=24.8.0"]
 test = ["pytest==9.0.3"]
 
 [project.urls]
-Homepage = "https://github.com/bernhard-42/bd_materials"
-Repository = "https://github.com/bernhard-42/bd_materials"
-Issues = "https://github.com/bernhard-42/bd_materials/issues"
+Homepage = "https://github.com/build123d/bd_materials"
+Repository = "https://github.com/build123d/bd_materials"
+Issues = "https://github.com/build123d/bd_materials/issues"
 
 [tool.setuptools.packages.find]
 include = ["bd_materials*"]

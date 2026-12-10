@@ -486,4 +486,4 @@ _Not on pypi yet_
 pip install -e .
 ```
 
-Runtime dependencies: [threejs-materials](https://github.com/bernhard-42/threejs-materials) (without materialx support — just the out-of-the-box materials; `FinishedMaterial.pbr` yields a three.js material for the OCP VSCode viewer) and [webcolors](https://pypi.org/project/webcolors/) (`~=24.8.0`, the same color-name resolver build123d and ocp-tessellate use, so a named `color=` matches build123d's `Color(name)`).
+Runtime dependencies: [threejs-materials](https://github.com/build123d/threejs-materials) (without materialx support — just the out-of-the-box materials; `FinishedMaterial.pbr` yields a three.js material for the OCP VSCode viewer) and [webcolors](https://pypi.org/project/webcolors/) (`~=24.8.0`, the same color-name resolver build123d and ocp-tessellate use, so a named `color=` matches build123d's `Color(name)`).
